@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://res.cloudinary.com/dagkfcokj/image/upload/v1765380020/VertexLogoRound_1_pqbz1q.ico" type="image/x-icon">
+    <title>VÉRTEX - Misiones de Miedo Cero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a2f4d;
+            --primary-darker: #0f1f35;
+            --accent-teal: #2d9a9c;
+            --accent-teal-light: #3fb3b6;
+            --text-light: #f0f4f8;
+            --text-muted: #a0b0c0;
+            --border-color: #2d4a6d;
+            --success: #4ade80;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary-dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4rem;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(15, 31, 53, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-teal);
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* WELCOME SCREEN */
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-screen {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+        }
+
+        .welcome-screen h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-screen p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            font-size: 1.1rem;
+            color: var(--accent-teal);
+        }
+
+        .form-group input {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--accent-teal);
+            border-radius: 50px;
+            background: rgba(45, 154, 156, 0.1);
+            color: var(--text-light);
+            font-size: 1rem;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-teal-light);
+            background: rgba(45, 154, 156, 0.2);
+            box-shadow: 0 0 20px rgba(45, 154, 156, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* BUTTONS */
+        button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--accent-teal);
+            color: var(--primary-darker);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: var(--accent-teal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 154, 156, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 2px solid var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        button.secondary:hover {
+            background: rgba(45, 154, 156, 0.1);
+        }
+
+        /* CONTENT SCREEN */
+        .content-screen {
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .welcome-greeting {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-greeting h2 {
+            font-size: 2.5rem;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+        }
+
+        /* CARDS */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(45, 154, 156, 0.15) 0%, rgba(45, 154, 156, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(45, 154, 156, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--accent-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 154, 156, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-light));
+            border-radius: 10px;
+            color: var(--primary-darker);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .card-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-list li {
+            color: var(--text-muted);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(45, 154, 156, 0.2);
+            border: 1px solid var(--accent-teal);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* STATS */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-box {
+            background: rgba(45, 154, 156, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--accent-teal);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem 4rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        /* NAVIGATION */
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .welcome-screen h1 {
+                font-size: 2rem;
+            }
+
+            .welcome-greeting h2 {
+                font-size: 1.8rem;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .form-group input {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://res.cloudinary.com/dagkfcokj/image/upload/v1765379691/VertexLogoRound_hkt5jw.png" alt="Vertex Logo" class="logo-img">
+            <span>VÉRTEX</span>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.9rem;">Primero tú, luego la tecnología</div>
+    </header>
+
+    <main>
+        <!-- WELCOME SCREEN -->
+        <div class="screen welcome-screen active" id="welcomeScreen">
+            <h1>🚀 Bienvenida a la Aventura Digital</h1>
+            <p>Eres parte de una Tripulación de Exploración Digital. Tu misión: transformar tu Pyme en una organización lista para el futuro.</p>
+            
+            <div class="form-group">
+                <label for="nameInput">¿Cuál es tu nombre, Explorador/a?</label>
+                <input type="text" id="nameInput" placeholder="Ingresa tu nombre aquí..." maxlength="50">
+            </div>
+
+            <button onclick="startJourney()">Iniciar Mi Viaje ✓</button>
+
+            <div style="margin-top: 3rem; color: var(--text-muted); font-size: 0.9rem;">
+                <p>💾 Tu nombre se guardará para personalizarte la experiencia</p>
+            </div>
+        </div>
+
+        <!-- CONTENT SCREEN -->
+        <div class="screen content-screen" id="contentScreen">
+            <div class="welcome-greeting">
+                <h2 id="userGreeting">¡Bienvenida, [Nombre]!</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Descubre cómo tu equipo convertirá los "Agujeros Negros" en "Estrellas de Datos"</p>
+            </div>
+
+            <!-- PHASE 1: GAMIFICATION -->
+            <section>
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--accent-teal);">Fase 1: Esquema de Gamificación</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.05rem;">Misiones de Miedo Cero - Despegue Cultural</p>
+
+                <div class="cards-container">
+                    <!-- Card 1: The Program -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🎯</div>
+                            <div>
+                                <div class="card-title">El Programa</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            <strong>Misiones de Miedo Cero</strong>
+                        </div>
+                        <div class="card-list">
+                            <li>Tu equipo es una Tripulación Digital</li>
+                            <li>Objetivo: Cartografiar tu "galaxia" empresarial</li>
+                            <li>Identificar "Agujeros Negros" (ineficiencias)</li>
+                            <li>Convertir en "Estrellas de Datos"</li>
+                            <li>Partir desde Planeta Inercia hacia el Despegue</li>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Narrativa Espacial</span>
+                            <span class="tag">Equipo</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Data Tokens -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">💎</div>
+                            <div>
+                                <div class="card-title">Data-Tokens</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            Moneda gamificada acumulable
+                        </div>
+                        <div class="card-list">
+                            <li>Completa misiones semanales</li>
+                            <li>Participa activamente</li>
+                            <li>Ayuda a otros miembros</li>
+                            <li>Desbloquea beneficios reales</li>
+                            <li>10% descuento en Fase 3</li>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Puntos</span>
+                            <span class="tag">Recompensas</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Progression -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">⭐</div>
+                            <div>
+                                <div class="card-title">Rangos y Insignias</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            Avanza en tu jerarquía de exploración
+                        </div>
+                        <div class="card-list">
+                            <li>Aprendiz Digital</li>
+                            <li>Navegante de Datos</li>
+                            <li>Especialista en Tecnología</li>
+                            <li>Piloto Digital Certificado</li>
+                            <li>Capitán (Gerentes)</li>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Progresión</span>
+                            <span class="tag">Visible</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHASE 2: MECHANICS -->
+            <section style="margin-top: 4rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--accent-teal);">Fase 2: Mecánicas de Gamificación</h3>
+
+                <div class="cards-container">
+                    <!-- Card 1: Missions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🎪</div>
+                            <div>
+                                <div class="card-title">Misiones Semanales</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            Desafíos prácticos para desmitificar tecnología
+                        </div>
+                        <div class="card-list">
+                            <li>Configura tu primera cuenta en la Nube</li>
+                            <li>Domina las herramientas digitales</li>
+                            <li>Trabajo en parejas o equipos</li>
+                            <li>Promovemos la ayuda mutua</li>
+                            <li>Aprende mientras juegas</li>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Desafíos</span>
+                            <span class="tag">Colaboración</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Flight Log -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📔</div>
+                            <div>
+                                <div class="card-title">Bitácora de Vuelo</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            Canal para documentar fallos y aprendizajes
+                        </div>
+                        <div class="card-list">
+                            <li>Registra tus "Fallos Rápidos"</li>
+                            <li>Documenta aprendizajes clave</li>
+                            <li>Normaliza el error como herramienta</li>
+                            <li>Los mejores documentados ganan tokens</li>
+                            <li>Construimos cultura de transparencia</li>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Feedback</span>
+                            <span class="tag">Aprendizaje</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Cultural Impact -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🌟</div>
+                            <div>
+                                <div class="card-title">Impacto Cultural</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            Transformación organizacional
+                        </div>
+                        <div class="card-list">
+                            <li>Mural híbrido físico y online</li>
+                            <li>Visibilidad de progreso del equipo</li>
+                            <li>Gerentes participan como Capitanes</li>
+                            <li>Celebramos logros colectivos</li>
+                            <li>Construimos cohesión de equipo</li>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Cultura</span>
+                            <span class="tag">Cohesión</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATS -->
+            <section style="margin-top: 4rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--accent-teal);">Tu Progreso</h3>
+                <div class="stats-section">
+                    <div class="stat-box">
+                        <div class="stat-number" id="userTokens">0</div>
+                        <div class="stat-label">Data-Tokens Ganados</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="userRank">Aprendiz</div>
+                        <div class="stat-label">Tu Rango Actual</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="userMissions">0</div>
+                        <div class="stat-label">Misiones Completadas</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Energía del Equipo</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NAVIGATION -->
+            <div class="nav-buttons">
+                <button class="secondary" onclick="backToWelcome()">← Volver</button>
+                <button onclick="completeOnboarding()">Iniciar Experiencia →</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 VÉRTEX. Primero tú, luego la tecnología. | Construyendo el futuro digital juntos.</p>
+    </footer>
+
+    <script>
+        // Initialize LocalStorage
+        function initLocalStorage() {
+            if (!localStorage.getItem('vertexUser')) {
+                localStorage.setItem('vertexUser', JSON.stringify({
+                    name: '',
+                    tokens: 0,
+                    rank: 'Aprendiz',
+                    missionsCompleted: 0
+                }));
+            }
+        }
+
+        // Get user data
+        function getUserData() {
+            return JSON.parse(localStorage.getItem('vertexUser'));
+        }
+
+        // Save user data
+        function saveUserData(data) {
+            localStorage.setItem('vertexUser', JSON.stringify(data));
+        }
+
+        // Start Journey
+        function startJourney() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                alert('Por favor, ingresa tu nombre para continuar.');
+                return;
+            }
+
+            // Save name to localStorage
+            const userData = getUserData();
+            userData.name = name;
+            saveUserData(userData);
+
+            // Transition to content screen
+            showScreen('contentScreen');
+            updateGreeting();
+        }
+
+        // Update greeting
+        function updateGreeting() {
+            const userData = getUserData();
+            const greeting = document.getElementById('userGreeting');
+            greeting.textContent = `¡Bienvenida, ${userData.name}! 🌟`;
+
+            // Update stats
+            document.getElementById('userTokens').textContent = userData.tokens;
+            document.getElementById('userRank').textContent = userData.rank;
+            document.getElementById('userMissions').textContent = userData.missionsCompleted;
+        }
+
+        // Show screen
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Back to welcome
+        function backToWelcome() {
+            if (confirm('¿Deseas volver a la pantalla de inicio? Se guardarán tus datos.')) {
+                showScreen('welcomeScreen');
+            }
+        }
+
+        // Complete onboarding
+        function completeOnboarding() {
+            const userData = getUserData();
+            userData.tokens += 100;
+            userData.missionsCompleted = 1;
+            saveUserData(userData);
+
+            alert(`¡Felicidades, ${userData.name}! 🎉\n\nHas ganado 100 Data-Tokens por completar la onboarding.\n\nAhora eres parte de la Tripulación de Exploración Digital. ¡A transformar tu Pyme!`);
+            
+            // Reset and return to welcome
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initLocalStorage();
+
+            // Check if user has a name saved
+            const userData = getUserData();
+            if (userData.name) {
+                showScreen('contentScreen');
+                updateGreeting();
+            }
+
+            // Add smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+
+        // Allow Enter key to submit name
+        document.getElementById('nameInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') startJourney();
+        });
+    </script>
+</body>
+</html>
